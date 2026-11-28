@@ -1,0 +1,235 @@
+/* Modern reset and variables */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Updated Root Variables for a Richer Theme */
+:root {
+    --bg-gradient-start: #2c1b18; /* Deep espresso dark brown */
+    --bg-gradient-end: #4a332d;   /* Warm roasted coffee brown */
+    --card-bg: #ffffff;
+    --primary-brown: #6f4e37;
+    --light-brown: #a67c52;
+    --accent-tan: #eed9c4;
+    --text-dark: #3e2723;
+    --text-light: #8d6e63;
+    --delete-red: #d32f2f;
+}
+
+/* Stylish, Attractive Brown Background */
+body {
+    background: radial-gradient(circle at top left, rgba(238, 217, 196, 0.15), transparent 40%),
+                linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Optional: Slight tweak to the container to make it pop beautifully against the dark background */
+.todo-container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 24px; /* Slightly rounder for a modern look */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 
+                0 0 50px rgba(111, 78, 55, 0.1);
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--primary-brown);
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Input Section */
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#todo-input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 2px solid var(--accent-tan);
+    border-radius: 12px;
+    font-size: 1rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+
+#todo-input:focus {
+    border-color: var(--primary-brown);
+    box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.15);
+}
+
+#add-btn {
+    background-color: var(--primary-brown);
+    color: #fff;
+    border: none;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#add-btn:hover {
+    background-color: var(--light-brown);
+    transform: translateY(-2px);
+}
+
+#add-btn:active {
+    transform: translateY(0);
+}
+
+/* Task List */
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Custom Scrollbar for list */
+.todo-list::-webkit-scrollbar {
+    width: 5px;
+}
+.todo-list::-webkit-scrollbar-thumb {
+    background: var(--accent-tan);
+    border-radius: 10px;
+}
+
+/* Individual List Item Animation & Styling */
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border-left: 5px solid var(--light-brown);
+    box-shadow: 0 4px 12px rgba(111, 78, 55, 0.05);
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease forwards;
+}
+
+.todo-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 6px 16px rgba(111, 78, 55, 0.08);
+}
+
+/* Content Left (Check + Text) */
+.todo-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    cursor: pointer;
+}
+
+/* Custom Checkbox Circle */
+.check-btn {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--light-brown);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.check-btn::after {
+    content: '✓';
+    font-size: 0.8rem;
+    color: white;
+    display: none;
+    font-weight: bold;
+}
+
+.todo-text {
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+    word-break: break-word;
+}
+
+/* Completed State Styles */
+.todo-item.completed {
+    border-left-color: var(--accent-tan);
+    opacity: 0.7;
+}
+
+.todo-item.completed .check-btn {
+    background-color: var(--light-brown);
+    border-color: var(--light-brown);
+}
+
+.todo-item.completed .check-btn::after {
+    display: block;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--text-light);
+}
+
+/* Delete Button */
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 4px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    color: var(--delete-red);
+    background-color: rgba(211, 47, 47, 0.1);
+}
+
+/* Animation when element is removed */
+.todo-item.fall {
+    animation: slideOut 0.3s ease forwards;
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideOut {
+    to { opacity: 0; transform: translateX(30px) scale(0.9); }
+}
